@@ -1,208 +1,336 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MONO — Coffee House</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: #f7f7f5;
-      color: #171717;
-    }
-    header {
-      height: 85px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #e8e8e5;
-    }
-    .logo { font-size: 27px; font-weight: 800; letter-spacing: 5px; }
-    nav { display: flex; gap: 35px; }
-    nav a {
-      color: #333;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover { color: #999; }
-    .hero {
-      min-height: 610px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 65px 8%;
-      gap: 45px;
-    }
-    .tag {
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: #777;
-      text-transform: uppercase;
-    }
-    h1 {
-      font-size: clamp(48px, 6vw, 82px);
-      line-height: 1.05;
-      letter-spacing: -4px;
-      margin: 25px 0;
-    }
-    .hero p {
-      color: #777;
-      line-height: 1.8;
-      max-width: 410px;
-      font-size: 16px;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 32px;
-      padding: 17px 30px;
-      background: #171717;
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      transition: .3s;
-    }
-    .btn:hover { background: #555; transform: translateY(-3px); }
-    .hero img {
-      width: 100%;
-      height: 470px;
-      object-fit: cover;
-    }
-    .section { padding: 100px 8%; }
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 45px;
-    }
-    h2 { font-size: 42px; letter-spacing: -2px; }
-    .section-title p { color: #888; font-size: 14px; }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-    .menu-card img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      transition: .4s;
-    }
-    .menu-card { overflow: hidden; }
-    .menu-card:hover img { transform: scale(1.04); }
-    .menu-card h3 { margin-top: 18px; font-size: 19px; }
-    .menu-card p { margin-top: 8px; color: #888; font-size: 14px; }
-    .price { margin-top: 12px; font-weight: 700; }
-    .about {
-      background: #171717;
-      color: white;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .about img { width: 100%; height: 400px; object-fit: cover; }
-    .about p {
-      color: #aaa;
-      line-height: 1.9;
-      margin-top: 25px;
-      max-width: 440px;
-    }
-    .contact { text-align: center; }
-    .contact p { color: #777; margin-top: 18px; line-height: 1.8; }
-    footer {
-      padding: 35px 8%;
-      background: #171717;
-      color: #aaa;
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-    }
-    @media(max-width: 750px) {
-      header { padding: 20px 6%; height: auto; flex-wrap: wrap; gap: 20px; }
-      nav { gap: 15px; flex-wrap: wrap; }
-      .hero, .about { grid-template-columns: 1fr; padding: 55px 6%; }
-      .hero img { height: 330px; }
-      .section { padding: 65px 6%; }
-      .menu-grid { grid-template-columns: 1fr; }
-      .section-title { display: block; }
-      .section-title p { margin-top: 15px; }
-      footer { flex-direction: column; gap: 12px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONO — Premium Coffee House</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f7f6f2;color:#171717}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{height:85px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e5df;background:#f7f6f2}
+.logo{font-size:27px;font-weight:800;letter-spacing:5px}
+nav{display:flex;gap:32px}
+nav a{font-size:13px;color:#555;transition:.3s}
+nav a:hover{color:#b18a5a}
+.cart-button{background:#171717;color:white;border:0;padding:13px 20px;font-size:13px}
+.cart-button span{background:#b18a5a;padding:3px 7px;border-radius:50%;margin-left:7px}
+.hero{min-height:620px;padding:75px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#a27e52}
+h1{font-family:'Playfair Display',serif;font-size:clamp(55px,6vw,88px);line-height:1.04;font-weight:500;letter-spacing:-2px;margin:25px 0}
+.hero p{color:#777;line-height:1.9;max-width:430px;font-size:15px}
+.primary{display:inline-block;background:#171717;color:white;padding:17px 30px;margin-top:30px;font-size:12px;letter-spacing:1px;transition:.3s;border:0}
+.primary:hover{background:#a27e52;transform:translateY(-3px)}
+.hero-image{height:490px;width:100%;object-fit:cover}
+.section{padding:100px 8%}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
+h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:500}
+.heading p{color:#888;font-size:13px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.product{overflow:hidden}
+.product-image{height:290px;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.product:hover .product-image img{transform:scale(1.07)}
+.product-info{padding:20px 0}
+.product-info h3{font-size:19px;font-weight:600}
+.product-info p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.price{font-weight:700;font-size:16px}
+.add-button{background:#171717;color:white;border:0;padding:11px 16px;font-size:12px;transition:.3s}
+.add-button:hover{background:#a27e52}
+.story{background:#191919;color:white;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.story img{width:100%;height:440px;object-fit:cover}
+.story p{color:#aaa;line-height:2;margin-top:25px;font-size:14px}
+.story h2{margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:280px;object-fit:cover;transition:.4s}
+.gallery img:hover{filter:brightness(.75)}
+.contact{text-align:center}
+.contact p{color:#888;line-height:2;margin-top:20px}
+footer{padding:40px 8%;background:#191919;color:#aaa;display:flex;justify-content:space-between;font-size:12px}
+footer .logo{color:white}
+
+/* Анимации */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.hero-content{animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+/* Корзина */
+.overlay{position:fixed;inset:0;background:#0008;z-index:10;opacity:0;visibility:hidden;transition:.3s}
+.overlay.open{opacity:1;visibility:visible}
+.cart-panel{position:fixed;right:-450px;top:0;width:min(420px,100%);height:100vh;background:#f7f6f2;z-index:11;padding:30px;transition:.4s;overflow:auto}
+.cart-panel.open{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:25px;border-bottom:1px solid #ddd}
+.cart-header h2{font-size:28px}
+.close{border:0;background:none;font-size:28px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ddd;gap:12px}
+.cart-item h4{font-size:14px}
+.cart-item p{font-size:13px;color:#888;margin-top:6px}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button{width:27px;height:27px;border:1px solid #ccc;background:transparent}
+.cart-total{display:flex;justify-content:space-between;margin-top:30px;font-weight:700;font-size:18px}
+.checkout{width:100%;margin-top:25px;padding:17px;background:#171717;color:white;border:0}
+.checkout:hover{background:#a27e52}
+.empty{text-align:center;color:#888;padding:50px 0;font-size:14px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:#191919;color:white;padding:15px 25px;font-size:13px;transition:.3s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+
+/* Оформление заказа */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;z-index:20;opacity:0;visibility:hidden;transition:.3s;padding:20px}
+.modal.open{opacity:1;visibility:visible}
+.modal-content{background:#f7f6f2;padding:35px;width:100%;max-width:430px}
+.modal-content h2{font-size:30px;margin-bottom:20px}
+.modal-content input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;background:white;font:inherit}
+.modal-content button{width:100%;padding:15px;background:#171717;color:white;border:0;margin-top:12px}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">MONO.</div>
-  <nav>
-    <a href="#home">Главная</a>
-    <a href="#menu">Меню</a>
-    <a href="#about">О нас</a>
-    <a href="#contact">Контакты</a>
-  </nav>
+<div class="logo">MONO.</div>
+<nav>
+<a href="#home">Главная</a>
+<a href="#menu">Меню</a>
+<a href="#about">О нас</a>
+<a href="#gallery">Галерея</a>
+</nav>
+<button class="cart-button" onclick="openCart()">Корзина <span id="cart-count">0</span></button>
 </header>
 
 <section class="hero" id="home">
-  <div>
-    <div class="tag">Coffee • People • Moments</div>
-    <h1>Больше,<br>чем просто<br>кофе.</h1>
-    <p>Место, где встречаются хороший кофе, стиль и приятная атмосфера. Твой новый любимый уголок города.</p>
-    <a href="#menu" class="btn">НАШЕ МЕНЮ ↗</a>
-  </div>
-  <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000" alt="Современная кофейня">
+<div class="hero-content">
+<div class="eyebrow">Premium Coffee Experience</div>
+<h1>Искусство<br>хорошего<br>кофе.</h1>
+<p>MONO — пространство, где каждая чашка создаётся с любовью. Лучшие кофейные зёрна, идеальный вкус и атмосфера, в которую хочется возвращаться.</p>
+<a href="#menu" class="primary">ПОСМОТРЕТЬ МЕНЮ ↗</a>
+</div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1100" alt="Интерьер кофейни">
 </section>
 
 <section class="section" id="menu">
-  <div class="section-title">
-    <h2>Наше меню.</h2>
-    <p>Простые ингредиенты. Идеальный вкус.</p>
-  </div>
-  <div class="menu-grid">
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Капучино">
-      <h3>Капучино</h3>
-      <p>Нежная молочная пена и насыщенный эспрессо.</p>
-      <div class="price">€3.50</div>
-    </div>
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Латте">
-      <h3>Латте</h3>
-      <p>Мягкий вкус и идеальный баланс молока и кофе.</p>
-      <div class="price">€4.00</div>
-    </div>
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700" alt="Американо">
-      <h3>Американо</h3>
-      <p>Классический кофе с глубоким ароматом.</p>
-      <div class="price">€3.00</div>
-    </div>
-  </div>
+<div class="heading reveal">
+<h2>Наше меню.</h2>
+<p>Вкус, который говорит сам за себя.</p>
+</div>
+
+<div class="menu-grid">
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Капучино"></div>
+<div class="product-info">
+<h3>Капучино</h3>
+<p>Эспрессо, нежное молоко и воздушная пена.</p>
+<div class="product-bottom"><span class="price">€3.50</span><button class="add-button" onclick="addToCart('Капучино',3.50)">+ В корзину</button></div>
+</div>
+</div>
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Латте"></div>
+<div class="product-info">
+<h3>Латте</h3>
+<p>Нежный молочный вкус и насыщенный эспрессо.</p>
+<div class="product-bottom"><span class="price">€4.00</span><button class="add-button" onclick="addToCart('Латте',4)">+ В корзину</button></div>
+</div>
+</div>
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700" alt="Американо"></div>
+<div class="product-info">
+<h3>Американо</h3>
+<p>Классический кофе с глубоким ароматом.</p>
+<div class="product-bottom"><span class="price">€3.00</span><button class="add-button" onclick="addToCart('Американо',3)">+ В корзину</button></div>
+</div>
+</div>
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Флэт уайт"></div>
+<div class="product-info">
+<h3>Флэт уайт</h3>
+<p>Двойной эспрессо и тонкий слой молочной пены.</p>
+<div class="product-bottom"><span class="price">€4.20</span><button class="add-button" onclick="addToCart('Флэт уайт',4.20)">+ В корзину</button></div>
+</div>
+</div>
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700" alt="Эспрессо"></div>
+<div class="product-info">
+<h3>Эспрессо</h3>
+<p>Ничего лишнего. Только настоящий кофе.</p>
+<div class="product-bottom"><span class="price">€2.50</span><button class="add-button" onclick="addToCart('Эспрессо',2.50)">+ В корзину</button></div>
+</div>
+</div>
+
+<div class="product reveal">
+<div class="product-image"><img src="https://images.unsplash.com/photo-1461988625982-7e46a099bf4f?w=700" alt="Айс кофе"></div>
+<div class="product-info">
+<h3>Айс кофе</h3>
+<p>Освежающий холодный кофе со льдом.</p>
+<div class="product-bottom"><span class="price">€4.50</span><button class="add-button" onclick="addToCart('Айс кофе',4.50)">+ В корзину</button></div>
+</div>
+</div>
+
+</div>
 </section>
 
-<section class="section about" id="about">
-  <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000" alt="Приготовление кофе">
-  <div>
-    <div class="tag">Наша философия</div>
-    <h2>Создаём моменты.</h2>
-    <p>MONO — это не просто кофейня. Это пространство для встреч, вдохновения и отдыха. Мы любим качественный кофе, минимализм и внимание к деталям.</p>
-  </div>
+<section class="section story" id="about">
+<img class="reveal" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000" alt="Бариста готовит кофе">
+<div class="reveal">
+<div class="eyebrow">Наша философия</div>
+<h2>Меньше лишнего.<br>Больше вкуса.</h2>
+<p>Мы верим, что хороший кофе — это не просто напиток. Это маленький ритуал, который делает день лучше. Мы выбираем качественные зёрна, следим за каждой деталью и создаём место, где хочется остановиться и насладиться моментом.</p>
+</div>
 </section>
 
-<section class="section contact" id="contact">
-  <div class="tag">Будем рады видеть тебя</div>
-  <h2>Заглядывай к нам.</h2>
-  <p>Понедельник — Воскресенье<br>08:00 — 20:00<br><br>hello@mono-coffee.com</p>
-  <a href="mailto:hello@mono-coffee.com" class="btn">НАПИСАТЬ НАМ ↗</a>
+<section class="section" id="gallery">
+<div class="heading reveal">
+<h2>Атмосфера MONO.</h2>
+<p>Каждый момент особенный.</p>
+</div>
+<div class="gallery">
+<img class="reveal" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700" alt="Кофе">
+<img class="reveal" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700" alt="Приготовление кофе">
+<img class="reveal" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700" alt="Кофейня">
+</div>
+</section>
+
+<section class="section contact">
+<div class="eyebrow">Будем рады видеть тебя</div>
+<h2>Твой кофе ждёт.</h2>
+<p>Каждый день · 08:00 — 20:00<br>hello@mono-coffee.com</p>
+<a href="mailto:hello@mono-coffee.com" class="primary">СВЯЗАТЬСЯ С НАМИ ↗</a>
 </section>
 
 <footer>
-  <div class="logo">MONO.</div>
-  <div>© 2026 MONO Coffee House</div>
+<div class="logo">MONO.</div>
+<div>© 2026 MONO Coffee House</div>
+<div>Made with love & coffee.</div>
 </footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cart">
+<div class="cart-header">
+<h2>Твоя корзина.</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cart-items"></div>
+<div id="cart-footer">
+<div class="cart-total"><span>Итого</span><span id="total">€0.00</span></div>
+<button class="checkout" onclick="checkout()">ОФОРМИТЬ ЗАКАЗ ↗</button>
+</div>
+</aside>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2>Твой заказ.</h2>
+<button class="close" style="width:auto;margin:0;background:none;color:#171717" onclick="closeModal()">×</button>
+</div>
+<form id="order-form">
+<input id="customer-name" placeholder="Твоё имя" required>
+<input id="customer-phone" type="tel" placeholder="Номер телефона" required>
+<button type="submit">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+</form>
+<p id="order-message" style="color:#888;font-size:12px;margin-top:15px;line-height:1.6"></p>
+</div>
+</div>
+
+<div class="toast" id="toast">Добавлено в корзину ✓</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+const item=cart.find(x=>x.name===name);
+if(item)item.quantity++;
+else cart.push({name,price,quantity:1});
+updateCart();
+showToast('Добавлено в корзину ✓');
+}
+
+function updateCart(){
+const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+document.getElementById('cart-count').textContent=count;
+
+const container=document.getElementById('cart-items');
+if(cart.length===0){
+container.innerHTML='<div class="empty">Твоя корзина пока пуста ☕</div>';
+}else{
+container.innerHTML=cart.map((item,index)=>`
+<div class="cart-item">
+<div><h4>${item.name}</h4><p>€${item.price.toFixed(2)} за шт.</p></div>
+<div class="quantity">
+<button onclick="changeQuantity(${index},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeQuantity(${index},1)">+</button>
+</div>
+</div>`).join('');
+}
+const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+document.getElementById('total').textContent='€'+total.toFixed(2);
+document.getElementById('cart-footer').style.display=cart.length?'block':'none';
+}
+
+function changeQuantity(index,amount){
+cart[index].quantity+=amount;
+if(cart[index].quantity<=0)cart.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById('cart').classList.add('open');
+document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+document.getElementById('cart').classList.remove('open');
+document.getElementById('overlay').classList.remove('open');
+}
+function checkout(){
+if(!cart.length)return;
+closeCart();
+document.getElementById('modal').classList.add('open');
+document.getElementById('order-message').textContent='';
+}
+function closeModal(){
+document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('order-form').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('customer-name').value;
+document.getElementById('order-message').textContent=
+'Спасибо, '+name+'! Это демонстрационный заказ. Он пока не отправляется в реальную кофейню — для этого понадобится подключить сервер или сервис заказов.';
+cart=[];
+updateCart();
+this.reset();
+});
+
+function showToast(message){
+const toast=document.getElementById('toast');
+toast.textContent=message;
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+updateCart();
+</script>
 
 </body>
 </html>
