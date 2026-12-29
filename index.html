@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>zeend — coffee & desserts</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
@@ -17,6 +18,7 @@
 
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
+
 body {
   margin:0;
   background:var(--bg);
@@ -73,11 +75,13 @@ header {
 }
 
 nav { display:flex; gap:30px; }
+
 nav a {
   font-size:13px;
   text-decoration:none;
   color:var(--ink);
 }
+
 nav a:hover { color:#a87954; }
 
 .cart-btn,.dark-btn {
@@ -154,6 +158,7 @@ h1 {
   transform:rotate(-15deg);
 }
 
+/* НОВАЯ 2D ЗЕБРА */
 .zebra {
   width:min(78%,330px);
   height:auto;
@@ -495,10 +500,12 @@ footer {
   </div>
 
   <div class="hero-art">
-    <div class="zebra" aria-label="Двумерная зебра в очках с чашкой кофе">
-      <svg viewBox="0 0 360 360" role="img" xmlns="http://www.w3.org/2000/svg">
 
-        <!-- Тело и шея -->
+    <!-- 2D ЗЕБРА В ОЧКАХ С ЧАШКОЙ КОФЕ -->
+    <div class="zebra">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Тело -->
         <path d="M92 344 Q87 276 126 237 Q146 218 165 217 L241 236 Q276 260 282 344Z" fill="#242321"/>
         <path d="M148 245 Q128 280 145 344 L205 344 Q190 291 211 251Z" fill="#f8f5ef"/>
         <path d="M166 248 L184 267 L164 292 L185 314 L171 344 L145 344 Q132 287 166 248Z" fill="#252422"/>
@@ -515,7 +522,7 @@ footer {
         <!-- Грива -->
         <path d="M148 63 L139 23 L163 48 L174 7 L188 45 L211 13 L207 57 L232 38 L224 77Z" fill="#242321"/>
 
-        <!-- Полосы -->
+        <!-- Полосы зебры -->
         <path d="M151 76 L168 97 L149 119 L165 139 L148 158 L164 179 L149 203" fill="none" stroke="#252422" stroke-width="12" stroke-linecap="round"/>
         <path d="M211 76 L195 98 L215 119 L198 140 L216 160 L199 181 L212 201" fill="none" stroke="#252422" stroke-width="12" stroke-linecap="round"/>
         <path d="M178 57 L190 83 L176 104 L191 125" fill="none" stroke="#252422" stroke-width="8" stroke-linecap="round"/>
@@ -526,15 +533,17 @@ footer {
         <circle cx="170" cy="197" r="4" fill="#f8f5ef"/>
         <circle cx="192" cy="197" r="4" fill="#f8f5ef"/>
 
-        <!-- Очки -->
+        <!-- Чёрные очки -->
         <path d="M116 112 Q147 99 174 112 L171 145 Q147 160 124 143Z" fill="#171716" stroke="#111" stroke-width="5"/>
         <path d="M185 112 Q213 99 242 112 L234 143 Q211 160 188 145Z" fill="#171716" stroke="#111" stroke-width="5"/>
         <path d="M172 119 Q179 112 186 119" fill="none" stroke="#171716" stroke-width="7"/>
         <path d="M132 118 L153 113 M199 118 L221 113" stroke="#777" stroke-width="3" stroke-linecap="round"/>
 
-        <!-- Рука и чашка -->
+        <!-- Рука -->
         <path d="M217 259 Q239 235 258 251 Q273 265 257 282 L239 299" fill="none" stroke="#f8f5ef" stroke-width="19" stroke-linecap="round"/>
         <path d="M225 268 Q245 250 258 264" fill="none" stroke="#252422" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Чашка кофе -->
         <rect x="229" y="215" width="79" height="75" rx="10" fill="#f8f5ef" stroke="#252422" stroke-width="5"/>
         <path d="M308 231 Q341 225 334 254 Q329 274 308 267" fill="none" stroke="#f8f5ef" stroke-width="11"/>
         <path d="M308 231 Q341 225 334 254 Q329 274 308 267" fill="none" stroke="#252422" stroke-width="4"/>
