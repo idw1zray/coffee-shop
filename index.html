@@ -3,331 +3,735 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MONO — Premium Coffee House</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+<title>zeend — coffee & desserts</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:#f7f6f2;color:#171717}
-button{font-family:inherit;cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{height:85px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e5df;background:#f7f6f2}
-.logo{font-size:27px;font-weight:800;letter-spacing:5px}
-nav{display:flex;gap:32px}
-nav a{font-size:13px;color:#555;transition:.3s}
-nav a:hover{color:#b18a5a}
-.cart-button{background:#171717;color:white;border:0;padding:13px 20px;font-size:13px}
-.cart-button span{background:#b18a5a;padding:3px 7px;border-radius:50%;margin-left:7px}
-.hero{min-height:620px;padding:75px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
-.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#a27e52}
-h1{font-family:'Playfair Display',serif;font-size:clamp(55px,6vw,88px);line-height:1.04;font-weight:500;letter-spacing:-2px;margin:25px 0}
-.hero p{color:#777;line-height:1.9;max-width:430px;font-size:15px}
-.primary{display:inline-block;background:#171717;color:white;padding:17px 30px;margin-top:30px;font-size:12px;letter-spacing:1px;transition:.3s;border:0}
-.primary:hover{background:#a27e52;transform:translateY(-3px)}
-.hero-image{height:490px;width:100%;object-fit:cover}
-.section{padding:100px 8%}
-.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
-h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:500}
-.heading p{color:#888;font-size:13px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.product{overflow:hidden}
-.product-image{height:290px;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.product:hover .product-image img{transform:scale(1.07)}
-.product-info{padding:20px 0}
-.product-info h3{font-size:19px;font-weight:600}
-.product-info p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
-.price{font-weight:700;font-size:16px}
-.add-button{background:#171717;color:white;border:0;padding:11px 16px;font-size:12px;transition:.3s}
-.add-button:hover{background:#a27e52}
-.story{background:#191919;color:white;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.story img{width:100%;height:440px;object-fit:cover}
-.story p{color:#aaa;line-height:2;margin-top:25px;font-size:14px}
-.story h2{margin-top:20px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.gallery img{width:100%;height:280px;object-fit:cover;transition:.4s}
-.gallery img:hover{filter:brightness(.75)}
-.contact{text-align:center}
-.contact p{color:#888;line-height:2;margin-top:20px}
-footer{padding:40px 8%;background:#191919;color:#aaa;display:flex;justify-content:space-between;font-size:12px}
-footer .logo{color:white}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
-/* Анимации */
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.hero-content{animation:appear 1s ease}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+:root {
+  --bg:#f5f1eb;
+  --ink:#191816;
+  --muted:#77716a;
+  --line:#ded8cf;
+  --white:#fffdf9;
+}
 
-/* Корзина */
-.overlay{position:fixed;inset:0;background:#0008;z-index:10;opacity:0;visibility:hidden;transition:.3s}
-.overlay.open{opacity:1;visibility:visible}
-.cart-panel{position:fixed;right:-450px;top:0;width:min(420px,100%);height:100vh;background:#f7f6f2;z-index:11;padding:30px;transition:.4s;overflow:auto}
-.cart-panel.open{right:0}
-.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:25px;border-bottom:1px solid #ddd}
-.cart-header h2{font-size:28px}
-.close{border:0;background:none;font-size:28px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ddd;gap:12px}
-.cart-item h4{font-size:14px}
-.cart-item p{font-size:13px;color:#888;margin-top:6px}
-.quantity{display:flex;align-items:center;gap:12px}
-.quantity button{width:27px;height:27px;border:1px solid #ccc;background:transparent}
-.cart-total{display:flex;justify-content:space-between;margin-top:30px;font-weight:700;font-size:18px}
-.checkout{width:100%;margin-top:25px;padding:17px;background:#171717;color:white;border:0}
-.checkout:hover{background:#a27e52}
-.empty{text-align:center;color:#888;padding:50px 0;font-size:14px}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:#191919;color:white;padding:15px 25px;font-size:13px;transition:.3s;z-index:30}
-.toast.show{transform:translate(-50%,0)}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',Arial,sans-serif;
+}
 
-/* Оформление заказа */
-.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;z-index:20;opacity:0;visibility:hidden;transition:.3s;padding:20px}
-.modal.open{opacity:1;visibility:visible}
-.modal-content{background:#f7f6f2;padding:35px;width:100%;max-width:430px}
-.modal-content h2{font-size:30px;margin-bottom:20px}
-.modal-content input{width:100%;padding:14px;margin:9px 0;border:1px solid #ddd;background:white;font:inherit}
-.modal-content button{width:100%;padding:15px;background:#171717;color:white;border:0;margin-top:12px}
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(245,241,235,.94);
+  backdrop-filter:blur(12px);
+  z-index:5;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  text-decoration:none;
+  color:var(--ink);
+}
+
+.logo {
+  width:48px;
+  height:48px;
+  border:1.5px solid var(--ink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--white);
+  font-size:27px;
+  position:relative;
+}
+
+.logo:after {
+  content:'☕';
+  font-size:15px;
+  position:absolute;
+  right:-5px;
+  bottom:-3px;
+  background:var(--bg);
+  border-radius:50%;
+  padding:2px;
+}
+
+nav { display:flex; gap:30px; }
+nav a {
+  font-size:13px;
+  text-decoration:none;
+  color:var(--ink);
+}
+nav a:hover { color:#a87954; }
+
+.cart-btn,.dark-btn {
+  border:0;
+  background:var(--ink);
+  color:white;
+  border-radius:30px;
+  padding:13px 20px;
+  font:inherit;
+  cursor:pointer;
+}
+
+.cart-btn span {
+  background:white;
+  color:var(--ink);
+  border-radius:20px;
+  padding:2px 7px;
+  margin-left:7px;
+}
+
+.hero {
+  padding:76px 7% 84px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:40px;
+  min-height:440px;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:700;
+}
+
+h1 {
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(44px,6vw,76px);
+  line-height:1.03;
+  letter-spacing:-2px;
+  margin:18px 0;
+}
+
+.hero p {
+  color:#625d57;
+  line-height:1.7;
+  max-width:420px;
+  font-size:16px;
+  margin-bottom:28px;
+}
+
+.hero-art {
+  height:330px;
+  border-radius:48% 48% 22px 22px;
+  background:
+    radial-gradient(circle at 50% 34%,#eee5d9 0 25%,transparent 26%),
+    linear-gradient(145deg,#d9c9b8,#a78b75);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-art:before {
+  content:'☕';
+  position:absolute;
+  font-size:145px;
+  opacity:.13;
+  right:9%;
+  bottom:0;
+  transform:rotate(-15deg);
+}
+
+.zebra {
+  width:min(78%,330px);
+  height:auto;
+  filter:drop-shadow(0 18px 12px #58483b55);
+  transform:rotate(-3deg);
+  z-index:1;
+}
+
+.zebra svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.hero-note {
+  position:absolute;
+  bottom:22px;
+  right:25px;
+  background:#f8f3ecdd;
+  padding:12px 17px;
+  border-radius:15px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.section { padding:36px 7% 70px; }
+
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+
+h2 {
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:38px;
+  margin:9px 0 0;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:17px;
+}
+
+.item {
+  background:var(--white);
+  border:1px solid #e8e1d8;
+  border-radius:16px;
+  overflow:hidden;
+  transition:.25s;
+  position:relative;
+}
+
+.item:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #44332212;
+}
+
+.food-art {
+  height:142px;
+  display:grid;
+  place-items:center;
+  font-size:70px;
+  background:linear-gradient(145deg,#e9ded1,#d4c0ad);
+}
+
+.item:nth-child(3n+2) .food-art {
+  background:linear-gradient(145deg,#e7dfd4,#cbb6a2);
+}
+
+.item:nth-child(3n) .food-art {
+  background:linear-gradient(145deg,#eee7dc,#d8c8b7);
+}
+
+.item-info { padding:14px; }
+
+.item-info h3 {
+  margin:0 0 5px;
+  font-size:15px;
+}
+
+.desc {
+  font-size:11px;
+  color:var(--muted);
+  min-height:16px;
+}
+
+.price-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12px;
+  font-weight:700;
+  font-size:14px;
+}
+
+.add {
+  width:31px;
+  height:31px;
+  border:1px solid #bdb4a9;
+  border-radius:50%;
+  background:transparent;
+  font-size:20px;
+  cursor:pointer;
+  line-height:1;
+}
+
+.add:hover {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+
+.about {
+  margin:0 7% 70px;
+  border-radius:20px;
+  background:#211e1a;
+  color:#fff;
+  padding:35px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+  position:relative;
+}
+
+.about:after {
+  content:'☕';
+  font-size:160px;
+  opacity:.08;
+  position:absolute;
+  right:10%;
+  top:-22px;
+}
+
+.about h2 { font-size:34px; }
+
+.about p {
+  color:#c9c1b8;
+  max-width:480px;
+  line-height:1.6;
+}
+
+.about .dark-btn {
+  background:var(--bg);
+  color:var(--ink);
+  white-space:nowrap;
+  z-index:1;
+}
+
+footer {
+  padding:25px 7%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.overlay {
+  position:fixed;
+  inset:0;
+  background:#17141188;
+  z-index:10;
+  display:none;
+  justify-content:flex-end;
+}
+
+.overlay.open { display:flex; }
+
+.drawer {
+  width:min(420px,100%);
+  height:100%;
+  background:var(--white);
+  padding:28px;
+  overflow:auto;
+  box-shadow:-10px 0 40px #0002;
+}
+
+.drawer-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.drawer h2 { font-size:30px; }
+
+.close {
+  border:0;
+  background:#eee8e0;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.cart-line {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+
+.qty {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.qty button {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:50%;
+  width:25px;
+  height:25px;
+  cursor:pointer;
+}
+
+.total {
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:700;
+  margin:25px 0;
+}
+
+.empty {
+  color:var(--muted);
+  padding:40px 0;
+  text-align:center;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:var(--ink);
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  opacity:0;
+  transition:.25s;
+  z-index:20;
+  font-size:13px;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:900px) {
+  nav { gap:14px; }
+  .menu-grid { grid-template-columns:repeat(3,1fr); }
+  .hero { padding-top:50px; }
+}
+
+@media(max-width:620px) {
+  header { padding:0 5%; height:70px; }
+  .brand { font-size:23px; }
+  .logo { width:40px; height:40px; }
+  nav { display:none; }
+  .cart-btn { padding:10px 14px; }
+  .hero {
+    grid-template-columns:1fr;
+    padding:48px 6%;
+    gap:30px;
+  }
+  .hero-art { height:260px; }
+  .section { padding:30px 6% 55px; }
+  .section-head {
+    align-items:start;
+    gap:12px;
+    flex-direction:column;
+  }
+  h2 { font-size:32px; }
+  .menu-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+  }
+  .food-art { height:115px; font-size:57px; }
+  .item-info { padding:11px; }
+  .item-info h3 { font-size:13px; }
+  .about {
+    margin:0 6% 50px;
+    padding:28px 24px;
+    display:block;
+  }
+  .about h2 { font-size:29px; }
+  .about .dark-btn { margin-top:8px; }
+  footer {
+    padding:22px 6%;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">MONO.</div>
-<nav>
-<a href="#home">Главная</a>
-<a href="#menu">Меню</a>
-<a href="#about">О нас</a>
-<a href="#gallery">Галерея</a>
-</nav>
-<button class="cart-button" onclick="openCart()">Корзина <span id="cart-count">0</span></button>
+  <a class="brand" href="#">
+    <span class="logo">🦓</span>zeend
+  </a>
+
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#menu">Меню</a>
+    <a href="#about">О нас</a>
+  </nav>
+
+  <button class="cart-btn" onclick="openCart()">
+    Корзина <span id="cart-count">0</span>
+  </button>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">Premium Coffee Experience</div>
-<h1>Искусство<br>хорошего<br>кофе.</h1>
-<p>MONO — пространство, где каждая чашка создаётся с любовью. Лучшие кофейные зёрна, идеальный вкус и атмосфера, в которую хочется возвращаться.</p>
-<a href="#menu" class="primary">ПОСМОТРЕТЬ МЕНЮ ↗</a>
-</div>
-<img class="hero-image" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1100" alt="Интерьер кофейни">
+  <div>
+    <div class="eyebrow">coffee • desserts • good vibes</div>
+    <h1>zeend — больше,<br>чем просто кофе.</h1>
+    <p>
+      Место, где хороший кофе встречается с уютной атмосферой.
+      Заглядывай за любимым напитком, свежей выпечкой и хорошим настроением.
+    </p>
+    <a class="dark-btn" href="#menu" style="display:inline-block;text-decoration:none">
+      Перейти к меню →
+    </a>
+  </div>
+
+  <div class="hero-art">
+    <div class="zebra" aria-label="Двумерная зебра в очках с чашкой кофе">
+      <svg viewBox="0 0 360 360" role="img" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Тело и шея -->
+        <path d="M92 344 Q87 276 126 237 Q146 218 165 217 L241 236 Q276 260 282 344Z" fill="#242321"/>
+        <path d="M148 245 Q128 280 145 344 L205 344 Q190 291 211 251Z" fill="#f8f5ef"/>
+        <path d="M166 248 L184 267 L164 292 L185 314 L171 344 L145 344 Q132 287 166 248Z" fill="#252422"/>
+        <path d="M219 246 L201 273 L226 293 L205 321 L218 344 L253 344 Q253 277 219 246Z" fill="#252422"/>
+
+        <!-- Голова -->
+        <path d="M117 153 Q111 91 151 52 Q180 25 218 54 Q252 80 248 145 L230 220 Q208 250 167 237 Q128 220 117 153Z" fill="#f8f5ef" stroke="#252422" stroke-width="5"/>
+
+        <!-- Уши -->
+        <path d="M139 82 Q105 19 83 27 Q76 72 125 116Z" fill="#f8f5ef" stroke="#252422" stroke-width="5"/>
+        <path d="M218 82 Q242 13 268 27 Q278 75 235 117Z" fill="#f8f5ef" stroke="#252422" stroke-width="5"/>
+        <path d="M119 83 L91 42 Q94 78 132 103Z M231 87 L258 43 Q257 79 222 105Z" fill="#242321"/>
+
+        <!-- Грива -->
+        <path d="M148 63 L139 23 L163 48 L174 7 L188 45 L211 13 L207 57 L232 38 L224 77Z" fill="#242321"/>
+
+        <!-- Полосы -->
+        <path d="M151 76 L168 97 L149 119 L165 139 L148 158 L164 179 L149 203" fill="none" stroke="#252422" stroke-width="12" stroke-linecap="round"/>
+        <path d="M211 76 L195 98 L215 119 L198 140 L216 160 L199 181 L212 201" fill="none" stroke="#252422" stroke-width="12" stroke-linecap="round"/>
+        <path d="M178 57 L190 83 L176 104 L191 125" fill="none" stroke="#252422" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Мордочка -->
+        <ellipse cx="181" cy="188" rx="47" ry="38" fill="#f8f5ef" stroke="#252422" stroke-width="4"/>
+        <ellipse cx="181" cy="202" rx="29" ry="20" fill="#242321"/>
+        <circle cx="170" cy="197" r="4" fill="#f8f5ef"/>
+        <circle cx="192" cy="197" r="4" fill="#f8f5ef"/>
+
+        <!-- Очки -->
+        <path d="M116 112 Q147 99 174 112 L171 145 Q147 160 124 143Z" fill="#171716" stroke="#111" stroke-width="5"/>
+        <path d="M185 112 Q213 99 242 112 L234 143 Q211 160 188 145Z" fill="#171716" stroke="#111" stroke-width="5"/>
+        <path d="M172 119 Q179 112 186 119" fill="none" stroke="#171716" stroke-width="7"/>
+        <path d="M132 118 L153 113 M199 118 L221 113" stroke="#777" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Рука и чашка -->
+        <path d="M217 259 Q239 235 258 251 Q273 265 257 282 L239 299" fill="none" stroke="#f8f5ef" stroke-width="19" stroke-linecap="round"/>
+        <path d="M225 268 Q245 250 258 264" fill="none" stroke="#252422" stroke-width="6" stroke-linecap="round"/>
+        <rect x="229" y="215" width="79" height="75" rx="10" fill="#f8f5ef" stroke="#252422" stroke-width="5"/>
+        <path d="M308 231 Q341 225 334 254 Q329 274 308 267" fill="none" stroke="#f8f5ef" stroke-width="11"/>
+        <path d="M308 231 Q341 225 334 254 Q329 274 308 267" fill="none" stroke="#252422" stroke-width="4"/>
+        <path d="M239 233 H297" stroke="#b18a6b" stroke-width="3"/>
+        <text x="268" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#252422">zeend</text>
+
+      </svg>
+    </div>
+
+    <div class="hero-note">
+      GOOD COFFEE<br>GOOD MOOD ☕
+    </div>
+  </div>
 </section>
 
 <section class="section" id="menu">
-<div class="heading reveal">
-<h2>Наше меню.</h2>
-<p>Вкус, который говорит сам за себя.</p>
-</div>
 
-<div class="menu-grid">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">наше меню</div>
+      <h2>Выбор для каждого.</h2>
+    </div>
+    <div class="eyebrow">10 напитков · 5 десертов</div>
+  </div>
 
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Капучино"></div>
-<div class="product-info">
-<h3>Капучино</h3>
-<p>Эспрессо, нежное молоко и воздушная пена.</p>
-<div class="product-bottom"><span class="price">€3.50</span><button class="add-button" onclick="addToCart('Капучино',3.50)">+ В корзину</button></div>
-</div>
-</div>
+  <div class="menu-grid" id="drinks"></div>
 
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Латте"></div>
-<div class="product-info">
-<h3>Латте</h3>
-<p>Нежный молочный вкус и насыщенный эспрессо.</p>
-<div class="product-bottom"><span class="price">€4.00</span><button class="add-button" onclick="addToCart('Латте',4)">+ В корзину</button></div>
-</div>
-</div>
+  <div class="section-head" style="margin-top:55px">
+    <div>
+      <div class="eyebrow">что-нибудь сладкое</div>
+      <h2>Десерты zeend.</h2>
+    </div>
+  </div>
 
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700" alt="Американо"></div>
-<div class="product-info">
-<h3>Американо</h3>
-<p>Классический кофе с глубоким ароматом.</p>
-<div class="product-bottom"><span class="price">€3.00</span><button class="add-button" onclick="addToCart('Американо',3)">+ В корзину</button></div>
-</div>
-</div>
+  <div class="menu-grid" id="desserts"></div>
 
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Флэт уайт"></div>
-<div class="product-info">
-<h3>Флэт уайт</h3>
-<p>Двойной эспрессо и тонкий слой молочной пены.</p>
-<div class="product-bottom"><span class="price">€4.20</span><button class="add-button" onclick="addToCart('Флэт уайт',4.20)">+ В корзину</button></div>
-</div>
-</div>
-
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700" alt="Эспрессо"></div>
-<div class="product-info">
-<h3>Эспрессо</h3>
-<p>Ничего лишнего. Только настоящий кофе.</p>
-<div class="product-bottom"><span class="price">€2.50</span><button class="add-button" onclick="addToCart('Эспрессо',2.50)">+ В корзину</button></div>
-</div>
-</div>
-
-<div class="product reveal">
-<div class="product-image"><img src="https://images.unsplash.com/photo-1461988625982-7e46a099bf4f?w=700" alt="Айс кофе"></div>
-<div class="product-info">
-<h3>Айс кофе</h3>
-<p>Освежающий холодный кофе со льдом.</p>
-<div class="product-bottom"><span class="price">€4.50</span><button class="add-button" onclick="addToCart('Айс кофе',4.50)">+ В корзину</button></div>
-</div>
-</div>
-
-</div>
 </section>
 
-<section class="section story" id="about">
-<img class="reveal" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000" alt="Бариста готовит кофе">
-<div class="reveal">
-<div class="eyebrow">Наша философия</div>
-<h2>Меньше лишнего.<br>Больше вкуса.</h2>
-<p>Мы верим, что хороший кофе — это не просто напиток. Это маленький ритуал, который делает день лучше. Мы выбираем качественные зёрна, следим за каждой деталью и создаём место, где хочется остановиться и насладиться моментом.</p>
-</div>
+<section class="about" id="about">
+  <div>
+    <div class="eyebrow" style="color:#c8a98c">немного о нас</div>
+    <h2>zeend — это атмосфера.</h2>
+    <p>
+      Мы верим, что даже короткий перерыв на кофе может стать
+      любимым моментом дня. Устраивайся поудобнее и наслаждайся.
+    </p>
+  </div>
+
+  <a href="#menu" class="dark-btn" style="text-decoration:none">
+    Выбрать любимое →
+  </a>
 </section>
 
-<section class="section" id="gallery">
-<div class="heading reveal">
-<h2>Атмосфера MONO.</h2>
-<p>Каждый момент особенный.</p>
-</div>
-<div class="gallery">
-<img class="reveal" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700" alt="Кофе">
-<img class="reveal" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700" alt="Приготовление кофе">
-<img class="reveal" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700" alt="Кофейня">
-</div>
-</section>
-
-<section class="section contact">
-<div class="eyebrow">Будем рады видеть тебя</div>
-<h2>Твой кофе ждёт.</h2>
-<p>Каждый день · 08:00 — 20:00<br>hello@mono-coffee.com</p>
-<a href="mailto:hello@mono-coffee.com" class="primary">СВЯЗАТЬСЯ С НАМИ ↗</a>
-</section>
+</main>
 
 <footer>
-<div class="logo">MONO.</div>
-<div>© 2026 MONO Coffee House</div>
-<div>Made with love & coffee.</div>
+  <a class="brand" href="#" style="font-size:22px">
+    <span class="logo" style="width:38px;height:38px;font-size:21px">🦓</span>
+    zeend
+  </a>
+  <span>© 2026 zeend. Хороший кофе — хорошее настроение.</span>
+  <span>Сделано с ☕</span>
 </footer>
 
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>Твоя корзина</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
 
-<aside class="cart-panel" id="cart">
-<div class="cart-header">
-<h2>Твоя корзина.</h2>
-<button class="close" onclick="closeCart()">×</button>
-</div>
-<div id="cart-items"></div>
-<div id="cart-footer">
-<div class="cart-total"><span>Итого</span><span id="total">€0.00</span></div>
-<button class="checkout" onclick="checkout()">ОФОРМИТЬ ЗАКАЗ ↗</button>
-</div>
-</aside>
+    <div id="cart-items"></div>
 
-<div class="modal" id="modal">
-<div class="modal-content">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>Твой заказ.</h2>
-<button class="close" style="width:auto;margin:0;background:none;color:#171717" onclick="closeModal()">×</button>
-</div>
-<form id="order-form">
-<input id="customer-name" placeholder="Твоё имя" required>
-<input id="customer-phone" type="tel" placeholder="Номер телефона" required>
-<button type="submit">ПОДТВЕРДИТЬ ЗАКАЗ</button>
-</form>
-<p id="order-message" style="color:#888;font-size:12px;margin-top:15px;line-height:1.6"></p>
-</div>
+    <div class="total">
+      <span>Итого</span>
+      <span id="total">€0.00</span>
+    </div>
+
+    <button class="dark-btn" style="width:100%" onclick="checkout()">
+      Оформить заказ
+    </button>
+
+    <p style="font-size:11px;color:#888;line-height:1.5">
+      Демонстрационный сайт: заказ пока не отправляется в кафе.
+    </p>
+  </div>
 </div>
 
 <div class="toast" id="toast">Добавлено в корзину ✓</div>
 
 <script>
-let cart=[];
+const drinks = [
+  ['Эспрессо','Крепкий и насыщенный','€2.50','☕',2.50],
+  ['Капучино','Нежная молочная пенка','€3.50','🥛',3.50],
+  ['Латте','Мягкий кофейный вкус','€4.00','☕',4.00],
+  ['Американо','Классика на каждый день','€3.00','🖤',3.00],
+  ['Флэт уайт','Двойной эспрессо и молоко','€4.50','🥛',4.50],
+  ['Раф','Сливочный и воздушный','€4.50','🤎',4.50],
+  ['Айс кофе','Освежающий холодный кофе','€4.00','🧊',4.00],
+  ['Матча латте','Японский зелёный чай','€4.50','🍵',4.50],
+  ['Глясе','Кофе с мороженым','€4.50','🍨',4.50],
+  ['Какао','Тёплый шоколадный уют','€3.50','🍫',3.50]
+];
 
-function addToCart(name,price){
-const item=cart.find(x=>x.name===name);
-if(item)item.quantity++;
-else cart.push({name,price,quantity:1});
-updateCart();
-showToast('Добавлено в корзину ✓');
-}
+const desserts = [
+  ['Чизкейк','Нежный сливочный десерт','€5.00','🍰',5],
+  ['Круассан','Хрустящий и воздушный','€4.00','🥐',4],
+  ['Макарон','Маленькое французское счастье','€2.50','🍬',2.5],
+  ['Брауни','Шоколадная классика','€4.00','🍫',4],
+  ['Тарт с ягодами','Ягоды и нежный крем','€5.50','🧁',5.5]
+];
 
-function updateCart(){
-const count=cart.reduce((sum,item)=>sum+item.quantity,0);
-document.getElementById('cart-count').textContent=count;
+const cart = {};
 
-const container=document.getElementById('cart-items');
-if(cart.length===0){
-container.innerHTML='<div class="empty">Твоя корзина пока пуста ☕</div>';
-}else{
-container.innerHTML=cart.map((item,index)=>`
-<div class="cart-item">
-<div><h4>${item.name}</h4><p>€${item.price.toFixed(2)} за шт.</p></div>
-<div class="quantity">
-<button onclick="changeQuantity(${index},-1)">−</button>
-<span>${item.quantity}</span>
-<button onclick="changeQuantity(${index},1)">+</button>
-</div>
-</div>`).join('');
-}
-const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-document.getElementById('total').textContent='€'+total.toFixed(2);
-document.getElementById('cart-footer').style.display=cart.length?'block':'none';
-}
-
-function changeQuantity(index,amount){
-cart[index].quantity+=amount;
-if(cart[index].quantity<=0)cart.splice(index,1);
-updateCart();
-}
-
-function openCart(){
-document.getElementById('cart').classList.add('open');
-document.getElementById('overlay').classList.add('open');
-}
-function closeCart(){
-document.getElementById('cart').classList.remove('open');
-document.getElementById('overlay').classList.remove('open');
-}
-function checkout(){
-if(!cart.length)return;
-closeCart();
-document.getElementById('modal').classList.add('open');
-document.getElementById('order-message').textContent='';
-}
-function closeModal(){
-document.getElementById('modal').classList.remove('open');
+function renderMenu(list,id) {
+  document.getElementById(id).innerHTML = list.map((p,i) => `
+    <article class="item">
+      <div class="food-art">${p[3]}</div>
+      <div class="item-info">
+        <h3>${p[0]}</h3>
+        <div class="desc">${p[1]}</div>
+        <div class="price-row">
+          <span>${p[2]}</span>
+          <button class="add" aria-label="Добавить ${p[0]}"
+            onclick="addItem('${p[0]}',${p[4]})">+</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
 }
 
-document.getElementById('order-form').addEventListener('submit',function(e){
-e.preventDefault();
-const name=document.getElementById('customer-name').value;
-document.getElementById('order-message').textContent=
-'Спасибо, '+name+'! Это демонстрационный заказ. Он пока не отправляется в реальную кофейню — для этого понадобится подключить сервер или сервис заказов.';
-cart=[];
-updateCart();
-this.reset();
-});
+renderMenu(drinks,'drinks');
+renderMenu(desserts,'desserts');
 
-function showToast(message){
-const toast=document.getElementById('toast');
-toast.textContent=message;
-toast.classList.add('show');
-setTimeout(()=>toast.classList.remove('show'),2200);
+function addItem(name,price) {
+  if (!cart[name]) cart[name] = {price,qty:0};
+  cart[name].qty++;
+  updateCart();
+  showToast();
 }
 
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add('visible');
-observer.unobserve(entry.target);
-}
-});
-},{threshold:0.12});
+function updateCart() {
+  let count = Object.values(cart).reduce((s,x) => s+x.qty,0);
+  document.getElementById('cart-count').textContent = count;
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  let entries = Object.entries(cart).filter(([n,x]) => x.qty>0);
+
+  document.getElementById('cart-items').innerHTML = entries.length
+    ? entries.map(([n,x]) => `
+      <div class="cart-line">
+        <div>
+          <b>${n}</b><br>
+          <span style="color:#888">
+            €${x.price.toFixed(2)} × ${x.qty}
+          </span>
+        </div>
+        <div class="qty">
+          <button onclick="changeQty('${n}',-1)">−</button>
+          ${x.qty}
+          <button onclick="changeQty('${n}',1)">+</button>
+        </div>
+      </div>
+    `).join('')
+    : '<div class="empty">Корзина пока пустая ☕<br>Добавь что-нибудь вкусное!</div>';
+
+  let total = entries.reduce((s,[n,x]) => s+x.price*x.qty,0);
+  document.getElementById('total').textContent = '€'+total.toFixed(2);
+}
+
+function changeQty(name,delta) {
+  cart[name].qty += delta;
+  if (cart[name].qty<=0) delete cart[name];
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById('overlay').classList.add('open');
+  updateCart();
+}
+
+function closeCart() {
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function showToast() {
+  let t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'),1400);
+}
+
+function checkout() {
+  let count = Object.values(cart).reduce((s,x) => s+x.qty,0);
+
+  alert(count
+    ? 'Это демо-версия zeend. Для настоящего приёма заказов понадобится подключить сервис или сервер.'
+    : 'Сначала добавь что-нибудь в корзину 🙂');
+}
 
 updateCart();
 </script>
